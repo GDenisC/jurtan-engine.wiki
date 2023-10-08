@@ -18,7 +18,7 @@ import { Instance } from '../je/instance.js';
 class MyObject extends Instance {
   onDraw() {
     this.fillColor('red');
-    this.fillRect(0, 0, 20, 20);
+    this.fillRect(0, 0, 20, 20); // fillRect(x, y, width, height). x and y are 0.
   }
 }
 ```
