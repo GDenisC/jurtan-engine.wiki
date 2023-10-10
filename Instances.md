@@ -17,16 +17,17 @@ import { Instance } from '../je/instance.js';
 ```js
 class MyObject extends Instance {
   onDraw() {
-    this.fillColor('red');
-    this.fillRect(0, 0, 20, 20); // fillRect(x, y, width, height). x and y are 0.
+    this.fillColor = 'red';
+    this.rect(0, 0, 20, 20); // rect(x, y, width, height). x and y are 0.
+    this.fill();
   }
 }
 ```
 
-Now you can add it to canvas:
+Now you can add it to game:
 
 ```js
-new MyObject().addToCanvas();
+new MyObject().addToMain();
 ```
 
 Now you can see a small red rectangle in the left top corner.
@@ -38,18 +39,18 @@ import { Canvas, Instance } from '../je/index.js';
 
 const cv = new Canvas({
   width: 1366,
-  height: 768,
-  ratio: true
+  height: 768
 });
 
 class MyObject extends Instance {
   onDraw() {
-    this.fillColor('red');
-    this.fillRect(0, 0, 20, 20);
+    this.fillColor = 'red';
+    this.rect(0, 0, 20, 20);
+    this.fill();
   }
 }
 
-new MyObject().addToCanvas();
+new MyObject().addToMain();
 
 cv.start();
 ```
@@ -70,20 +71,20 @@ import { Canvas, Instance, Scene } from '../je/index.js';
 
 const cv = new Canvas({
   width: 1366,
-  height: 768,
-  ratio: true
+  height: 768
 });
 
 class MyObject extends Instance {
   onDraw() {
-    this.fillColor('red');
-    this.fillRect(0, 0, 20, 20);
+    this.fillColor = 'red';
+    this.rect(0, 0, 20, 20);
+    this.fill();
   }
 }
 
 class MyGame extends Scene {
   onCreate() { // this event is called only once at start!
-    this.addChild(new MyObject());
+    this.add(new MyObject());
   }
 }
 
@@ -108,16 +109,16 @@ class Block extends ImageInstance {
 }
 ```
 
-now you can see image in the left top corner. (don't forget `new Block().addToScene()`);
+now you can see image in the left top corner. (don't forget `new Block().addToMain()`);
 
 But if you want to see in center of canvas use this:
 ```js
-import { Canvas, ImageInstance, Point } from '../je/index.js'; // add Point class
+import { Canvas, ImageInstance } from '../je/index.js'; // add Point class
 
 ...
 
 const block = new Block();
-block.pos = new Point(cv.center.x, cv.center.y);
-block.addToScene();
+block.pos = cv.center.copy(); // copy center position
+block.addToMain();
 ```
 Now you can see the full image.
