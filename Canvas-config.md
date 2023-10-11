@@ -15,7 +15,7 @@ new Canvas({
 });
 ```
 
-Now window of canvas is bigger.
+Now canvas's window is bigger.
 
 ## Fullscreen
 
