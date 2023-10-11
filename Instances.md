@@ -111,7 +111,10 @@ class Block extends ImageInstance {
 }
 ```
 
-now you can see image in the left top corner. (don't forget `new Block().addToMain()`);
+now you can see image in the left top corner.
+
+> [!NOTE]
+> add `new Block().addToMain()` in your code if doesn't work.
 
 But if you want to see in center of canvas use this:
 ```js
