@@ -91,7 +91,9 @@ class MyGame extends Scene {
 cv.start();
 ```
 You can see a small red rectangle too.
-> Note: don't use scenes for game objects, use only one scene to render all your objects (e.g. main menu scene, game scene, settings scene, etc.).
+
+> [!WARNING]
+> Don't use scenes for game objects, use only one scene to render all your objects (e.g. main menu scene, game scene, settings scene, etc.).
 
 # Class `ImageInstance`
 
