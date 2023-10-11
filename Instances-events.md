@@ -24,7 +24,7 @@ Calls before `onDraw`
 
 ```js
 onUpdate() {
-    this.pos = cv.center.copy(); // updates position every update
+    this.pos = cv.center.copy(); // always in the center of screen
 }
 ```
 
