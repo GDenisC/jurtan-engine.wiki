@@ -127,3 +127,141 @@ block.pos = cv.center.copy(); // copy center position
 block.addToMain();
 ```
 Now you can see the full image.
+
+# Render
+## Drawing rects
+
+```js
+this.rectangle(x, y, width, height); // draw a rectangle at an angle to the center.
+```
+
+## Drawing circles
+
+```js
+this.circle(x, y, radius); // draw a circle at an angle to the center.
+```
+
+## Drawing polygons
+
+> [!IMPORTANT]
+> At the moment, the `polygon` method not used at an angle to the center.
+
+```js
+this.polygon(N); // draw a polygon with N-th number of edges.
+this.polygon(N, { scale: 2 });
+this.polygon(N, { rotation: 45 });
+this.polygon(N, { scale: 2, rotation: 30 });
+```
+
+## Drawing custom path
+
+> [!IMPORTANT]
+> At the moment, the `path` method not used at an angle to the center.
+
+```js
+this.path([new Point(0, 0), new Point(0, 1), new Point(1, 1), new Point(0, 1)]); // draw a rectangle.
+```
+
+## Text
+### Fill text
+
+```js
+this.fillText(x, y, ...text);
+this.fillText(x, y, 'Number:', 1); // fill "Number: 1" text in x, y position
+```
+
+### Stroke text
+
+```js
+this.strokeText(x, y, ...text);
+this.strokeText(x, y, 'Number:', 1); // stroke "Number: 1" text in x, y position
+```
+
+### Measure text
+
+```js
+const metrics = this.measureText(...text);
+```
+
+## Translate
+
+```js
+this.translate(x, y);
+```
+
+### Safe translate
+
+```js
+this.save();
+{
+    this.translate(x, y);
+    /* code translated with x, y */
+}
+this.restore();
+/* code translated as default */
+```
+
+### drawImage
+Draw an image (required to create it).
+```js
+this.drawImage(image, x, y, width, height);
+```
+
+### fill
+Fill in the selected area.
+```js
+this.fill();
+this.fill('red'); // fast fillColor
+```
+
+### stroke
+Stroke in the selected area.
+```js
+this.stroke();
+this.stroke('blue'); // fast strokeColor
+```
+
+## Properties
+
+### lineWidth
+Change the width of the lines for the `stroke` method.
+```js
+this.lineWidth = 10;
+```
+
+### fontAlign
+Set align for text.
+```js
+this.fontAlign = 'center';
+```
+
+### fontBaseline
+The same as `fontAlign` but horizontally.
+```js
+this.fontBaseline = 'middle';
+```
+
+### font
+```js
+this.font = '32px Intel'; // '<font resolution>px <font name>'
+```
+
+### fillColor
+```js
+this.fillColor = 'red';
+this.fillColor = [255, 0, 0]; // RGB
+this.fillColor = Color.create(255, 0, 0); // don't forget to import `Color`
+```
+
+### strokeColor
+The same as `fillColor` but for the `stroke` method.
+```js
+this.strokeColor = 'red';
+```
+
+### alpha
+```js
+this.alpha = 0.1;
+/* code */
+this.alpha = 1; // reset alpha
+```
